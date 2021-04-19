@@ -12,9 +12,37 @@
 > ex. Boolean.valueOf(boolean) 메소드는 객체를 생성하지 않아도 된다 > 플라이웨이트 패턴과 유사한 기법
 
 3. 반환 타입의 하위 타입 객체를 반환할 수 있는 능력이 있다
+> 인터페이스를 정적 팩터리 메서드의 반환 타입으로 사용하여 엄청난 유연성 제공
+
 > java 8이전에는 인테페이스가 정적 메서드를 가질 수 없어, (인스턴스화 불가인) 동반 클래스를 만들어 정의 하는 것이 관례였다.
 
 > "Type"인 인터페이스를 반환하는 정적 메서드가 필요하면, `"Types"라는 클래스를 생성하여 정적 메서드 구현`
 
 > java 8부터는 인터페이스가 정적 메서드를 가질 수 있다 [interface static method](https://dahyeee.tistory.com/entry/JAVA-interface-default-static%EB%A9%94%EC%86%8C%EB%93%9C)
-  
+
+> java 8은 인터페이스에서 public 정적 멤버만 허용, java 9에서는 private 정적 메서드 까지 허락, 정적 필드와 정적 멤버 클래스는 여전히 public만 허용
+
+4. 입력 매개변수에 따라 매번 다른 클래스이 객체를 반환할 수 있다
+> 반환 타입의 하위 타입이기만 하면 어떤 클래스의 객체를 반환하든 상관없다
+
+> ex. EnumSet abstract class로 생성자를 제공 하지 않고, noneOf 정적 메소드를 통해 상황에 맞는 클래스 생성하여 반환 [참고URL](https://siyoon210.tistory.com/152)
+```java
+public abstract class EnumSet<E extends Enum<E>> extends AbstractSet<E> implements Cloneable, java.io.Serializable
+{
+    public static <E extends Enum<E>> EnumSet<E> noneOf(Class<E> elementType) {
+        if (universe.length <= 64)
+            return new RegularEnumSet<>(elementType, universe);
+        else
+            return new JumboEnumSet<>(elementType, universe);
+    }
+}
+```
+
+5. 정적 팩터리 메서드를 작성하는 시점에는 반환할 객체의 클래스가 존재하지 않아도 된다
+> 이런 유연함은 서비스 제공자 프레임워크를 만드는 근간이 됨 (ex. JDBC)
+> provider는 서비스의 구현체이고, 이런 구현체를 클라이언트에 제공하는 역활을 프레임워크가 통제하여, 클라이언트를 구현체로 부터 분리
+> service provider framework는 3개의 핵심 컴포넌트로 이루어짐 [참고 URL](https://eyevsky.tistory.com/entry/Service-Provider-Framework-Pattern)
+  - service interface : 구현체의 동작을 정의
+  - provider registration API : 제공자가 구현체를 등록할때 사용
+  - service access API : 클라이언트가 서비스의 인스턴스를 얻을 때 사용
+  - 
