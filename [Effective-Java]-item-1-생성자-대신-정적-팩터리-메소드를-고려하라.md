@@ -51,6 +51,7 @@ public abstract class EnumSet<E extends Enum<E>> extends AbstractSet<E> implemen
 
 - 매개변수가 많은 생성자의 경우 개발자들은 주로 점층적 생성자 패턴을 사용
 > 점층척 생성자 패턴이란? 매개변수의 경우의 수만큼 생성자를 만듬
+
 > 단점: 매개변수가 늘어날 수록 클라이언트 코드 작성이나 읽기가 어려워짐
 ```java
 public class NutritionFact {
@@ -105,6 +106,7 @@ public class NutritionFact {
 
 - 자바빈즈 패턴 사용
 > 자바빈즈 패턴 이란? 매개변수 없는 생성자 + setter 메소드 사용
+
 > 단점: 객체 하나를 만들기 위해 메소드를 여러개 호출해야 하고, 객체가 완전히 생성되기 전까지 일관성이 무너진 상태, 클래스를 불변으로 만들 수 없다
 ```java
 public class NutritionFactsBeansPattern {
@@ -154,6 +156,76 @@ public class NutritionFactsBeansPattern {
 }
 ```
 
+- 빌더 패턴 사용
+> 빌더 패턴 이란? 생성할 클래스 안에 정적 멤버 클래스를 만들어 일종의 세터 메서드를 통해 원하는 선택 매개변수들을 설정
+```java
+public class NutritionFactsBuilderPattern {
+
+	private final int servingSize;
+	private final int servings;
+
+	private int calories = 0;
+	private int fat = 0;
+	private int sodium = 0;
+	private int carbohydrate = 0;
+
+	public NutritionFactsBuilderPattern(Builder builder) {
+		servingSize = builder.servingSize;
+		servings = builder.servings;
+		calories = builder.calories;
+		fat = builder.fat;
+		sodium = builder.sodium;
+		carbohydrate = builder.carbohydrate;
+	}
+
+	public static class Builder {
+		private final int servingSize;
+		private final int servings;
+
+		private int calories = 0;
+		private int fat = 0;
+		private int sodium = 0;
+		private int carbohydrate = 0;
+
+		public Builder(int servingSize, int servings) {
+			this.servingSize = servingSize;
+			this.servings = servings;
+		}
+
+		public Builder calories(int val) {
+			calories = val;
+			return this;
+		}
+
+		public Builder fat(int val) {
+			fat = val;
+			return this;
+		}
+
+		public Builder sodium(int val) {
+			sodium = val;
+			return this;
+		}
+
+		public Builder carbohydrate(int val) {
+			carbohydrate = val;
+			return this;
+		}
+
+		public NutritionFactsBuilderPattern build() {
+			return new NutritionFactsBuilderPattern(this);
+		}
+
+	}
+
+	public static void main(String[] args) {
+		NutritionFactsBuilderPattern cocaCola = new Builder(240, 8).calories(100)
+			.sodium(35)
+			.carbohydrate(27)
+			.build();
+	}
+}
+```
 
 
 
