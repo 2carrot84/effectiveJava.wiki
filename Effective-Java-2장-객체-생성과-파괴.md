@@ -105,7 +105,7 @@ public class NutritionFact {
 
 - 자바빈즈 패턴 사용
 > 자바빈즈 패턴 이란? 매개변수 없는 생성자 + setter 메소드 사용
-> 단점: 객체 하나를 만들기 위해 메소드를 여러개 호출해야 하고, 객체가 완전히 생성되기 전까지 일관성이 무너진 상태
+> 단점: 객체 하나를 만들기 위해 메소드를 여러개 호출해야 하고, 객체가 완전히 생성되기 전까지 일관성이 무너진 상태, 클래스를 불변으로 만들 수 없다
 ```java
 public class NutritionFactsBeansPattern {
 	private int servingSize = -1;
