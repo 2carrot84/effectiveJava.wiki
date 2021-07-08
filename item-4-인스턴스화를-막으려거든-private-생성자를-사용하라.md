@@ -9,10 +9,13 @@ public class UtilityClass {
 	// 기본 생성자가 만들어지는 것을 막는다(인스턴스화 방지용)
 	private UtilityClass() {
 	}
-}
 
-public static void main(String[] args) {
-	UtilityClass.getVoid();
-	// UtilityClass utilityClass = new UtilityClass(); // private 생성자 명시할 경우 컴파일 에러
+	public static void getVoid() {
+	}
+
+	public static void main(String[] args) {
+		UtilityClass.getVoid();
+		// UtilityClass utilityClass = new UtilityClass(); // private 생성자 명시할 경우 컴파일 에러
+	}
 }
 ```
