@@ -2,7 +2,7 @@
 
 싱글턴 : 인스턴스를 오직 하나만 생성할 수 있는 클래스
  - 단점 : 싱글턴을 사용하는 클라이언트를 테스트하기가 어렵다
- - 예외 : 리플렉션을 AccessibleObject.setAccessible 을 사용해 private 생성자를 호출할 수 있다.
+
 1. public static final 필드 방식의 싱글턴
 ```java
 public class Elvis {
@@ -27,6 +27,7 @@ public class Elvis {
 > 정적 팩토리를 제네릭 싱글턴 팩터리로 만들 수 있다  
 > 정적 팩토리의 메소드 참조를 공급자로 사용할 수 있다
 
+- 예외 : 리플렉션을 AccessibleObject.setAccessible 을 사용해 private 생성자를 호출할 수 있다.
 - 싱글턴 클래스의 직렬화
 > 직렬화된 인스턴스를 역직렬화할 때마다 새로운 인스턴스가 만들어지지 않게 하려면 readResolve 메서드를 제공 해야 한다.
 ```java
