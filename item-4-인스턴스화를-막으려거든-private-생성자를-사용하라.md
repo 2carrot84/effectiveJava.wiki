@@ -10,4 +10,10 @@ public class UtilityClass {
 	private UtilityClass() {
 	}
 }
+
+public static void main(String[] args) {
+
+	UtilityClass.getVoid();
+	// UtilityClass utilityClass = new UtilityClass(); // private 생성자 명시할 경우 컴파일 에러
+}
 ```
